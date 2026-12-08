@@ -285,7 +285,7 @@ The boundary integral vanishes on the symmetry planes, where the reflective cond
     \label{sph:eq:bc_term_of_weak_formulation_P1}
 \end{equation}
 %
-The neutron diffusion equation is then solved for each energy group, one dataset at a time, combining SPH-corrected and uncorrected MGXS in the different assembly types of the core.
+The flux of each group is discretized with linear Lagrange (P$_1$) elements, and the resulting generalized eigenvalue problem, in which the five groups are coupled, is solved for the fundamental mode with a Krylov--Schur method and a shift-and-invert spectral transformation. The calculation is repeated one dataset at a time, combining SPH-corrected and uncorrected MGXS in the different assembly types of the core.
 
 The kinetic parameters computed are the effective delayed neutron fraction $\beta_{\mathrm{eff}}$ and the effective prompt neutron generation time $\Lambda_{\mathrm{eff}}$:
 \begin{equation}
