@@ -181,7 +181,7 @@ The goal of the SPH method is to preserve the reaction rates in the selected reg
 \end{split}
 \label{sph:eq:SPH_equations}
 \end{equation}
-where $\tau$ denotes the reaction rates, $\Sigma_{x,r,g}$ a generic cross section of region $r$ and group $g$, $\phi_{r,g}$ the neutron flux in group $g$ and region $r$, $V_r$ the volume (or area) of the region, and $\mu_{r,g}$ the correction factor. The SPH method is formulated as a fixed-source problem. With no constraint on the SPH factors, it admits infinitely many solutions. A normalization condition thus makes the set unique: in the original SPH approach, the flux averaged over the entire geometry of the supercell is preserved through the equivalence procedure, and the normalization factor $N_g$ is defined as the ratio of the sums of the spectra over the regions \cite{Ortensi_normalization_factor}. The superscripts ``ref'' and ``FF'' refer to the Serpent reference results and to the homogenized FreeFEM++ model, respectively. The tuned multi-group data are $\Sigma_{t,g}$, $D_{g}$, $\Sigma_{g' \to g}$ and $\nu\Sigma_{f,g}$. For the scattering matrix, the production matrix is used: neglecting $(n,xn)$ reactions would systematically underestimate the neutron production and lower the reactivity.
+where $\tau$ denotes the reaction rates, $\Sigma_{x,r,g}$ a generic cross section of region $r$ and group $g$, $\phi_{r,g}$ the neutron flux in group $g$ and region $r$, $V_r$ the volume (or area) of the region, and $\mu_{r,g}$ the correction factor. The SPH method is formulated as a fixed-source problem. With no constraint on the SPH factors, it admits infinitely many solutions. A normalization condition thus makes the set unique: in the original SPH approach, the flux averaged over the entire geometry of the supercell is preserved through the equivalence procedure, and the normalization factor $N_g$ is defined as the ratio of the sums of the spectra over the regions \cite{Ortensi_normalization_factor}. The superscripts ``ref'' and ``FF'' refer to the Serpent reference results and to the homogenized FreeFEM++ model, respectively. The tuned multi-group data are $\Sigma_{t,g}$, $D_{g}$, $\Sigma_{s,g' \to g}$ and $\nu\Sigma_{f,g}$. For the scattering matrix, the production matrix is used: neglecting $(n,xn)$ reactions would systematically underestimate the neutron production and lower the reactivity.
 %
 Following \citet{Nikitin_mini_core_models}, only non-multiplying regions, such as the CRs and the empty CR channels, undergo the SPH procedure, sketched in Fig.~\tref{sph:fig:SPH_flowchart}. Figure~\tref{sph:fig:SPH_convergence_example} shows an example of the convergence of the SPH coefficients and of the mini-core $k_{\mathrm{eff}}$.
 %
@@ -263,25 +263,25 @@ The models are considered with and without SPH corrections. The homogenization i
 FreeFEM++ requires the user to define explicitly the weak formulation of the governing equations, so the neutron diffusion equation must be recast in variational form. The result is:
 %
 \begin{align}
-&\int_{\Omega} \nabla \left( D_g(\vec{r}) \, \phi_g(\vec{r}) \, w_g \right) \, d\vec{r}
+&\int_{\Omega} D_g(\vec{r}) \, \nabla \phi_g(\vec{r}) \cdot \nabla w_g \, d\vec{r}
 + \int_{\Omega} \Sigma_{t,g}(\vec{r}) \, \phi_g(\vec{r}) \, w_g \, d\vec{r} \notag \\
 &= \frac{1}{k_{\mathrm{eff}}} \int_{\Omega} \chi_g(\vec{r}) \, w_g \sum_{g'=1}^{G} \nu \Sigma_{f,g'}(\vec{r}) \, \phi_{g'}(\vec{r}) \, d\vec{r} \notag \\
-&\quad + \int_{\Omega} w_g \sum_{g'=1}^{G} \Sigma_{g' \rightarrow g}(\vec{r}) \, \phi_{g'}(\vec{r}) \, d\vec{r}
-+ \int_{\Omega} \nabla(w_g \nabla \phi_g) d\vec{r}
+&\quad + \int_{\Omega} w_g \sum_{g'=1}^{G} \Sigma_{s,g' \rightarrow g}(\vec{r}) \, \phi_{g'}(\vec{r}) \, d\vec{r}
++ \int_{\partial \Omega} w_g \, D_g(\vec{r}) \, \nabla \phi_g(\vec{r}) \cdot \hat{n} \, dS
 \label{sph:eq:diffusion_weak_formulation}
 \end{align}
 %
-where $\Omega$ is the computational domain (the modelled sector of the core), $\partial \Omega_v$ is the part of its boundary on which vacuum boundary conditions are imposed, and the $w_g$ are the test functions of each energy group. By the Gauss--Green theorem, the last term on the right-hand side, related to the boundary conditions, becomes:
+where $\Omega$ is the computational domain (the modelled sector of the core), $\partial \Omega$ is its boundary, with outward unit normal $\hat{n}$, and the $w_g$ are the test functions of each energy group. The first term on the left-hand side and the last on the right-hand side come from the leakage term of the diffusion equation, integrated by parts with the Gauss--Green theorem:
 %
 \begin{equation}
-    \int_{\Omega} \nabla(w_g \nabla \phi_g) d\vec{r} = \int_{\partial \Omega_v}  w_g \nabla \phi_g \cdot \hat{n}dS
+    -\int_{\Omega} w_g \, \nabla \cdot \left( D_g \nabla \phi_g \right) d\vec{r} = \int_{\Omega} D_g \, \nabla \phi_g \cdot \nabla w_g \, d\vec{r} - \int_{\partial \Omega} w_g \, D_g \nabla \phi_g \cdot \hat{n} \, dS
     \label{sph:eq:bc_term_of_weak_formulation_green_theo}
 \end{equation}
 
-The P$_1$ angular treatment then defines the outgoing current at the vacuum boundaries, turning Eq.~(\ref{sph:eq:bc_term_of_weak_formulation_green_theo}) into:
+The boundary integral vanishes on the symmetry planes, where the reflective condition sets the normal derivative of the flux to zero, and reduces to the part $\partial \Omega_v$ of the boundary on which vacuum conditions are imposed. There the P$_1$ angular treatment, with no incoming partial current, gives $D_g \nabla \phi_g \cdot \hat{n} = -\phi_g/2$, so that:
 %
 \begin{equation}
-  \int_{\partial \Omega_v}  w_g \nabla \phi_g \cdot \hat{n}dS = - \int_{\partial \Omega_v}  \frac{1}{2}w_g \phi_g dS
+  \int_{\partial \Omega_v}  w_g \, D_g \nabla \phi_g \cdot \hat{n} \, dS = - \int_{\partial \Omega_v}  \frac{1}{2} \, w_g \phi_g \, dS
     \label{sph:eq:bc_term_of_weak_formulation_P1}
 \end{equation}
 %
