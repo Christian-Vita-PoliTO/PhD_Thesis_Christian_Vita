@@ -320,8 +320,9 @@ distributions over the $J$ core assemblies,
   \label{eg:eqn:distributed}
 \end{equation}
 %
-the flux deviation of each group and assembly being weighted by the share of the
-total importance of the core that it carries,
+where $P_j$ is the power of assembly $j$ and $\Phi_{g,j}$ the neutron flux of
+group $g$ in assembly $j$, the flux deviation of each group and assembly being
+weighted by the share of the total importance of the core that it carries,
 %
 \begin{equation}
   w_{g,j} = \frac{\sum_{m\in g} n_{m,j}\,\phi^{\dagger}_{m,j}\,V_j}
@@ -336,7 +337,11 @@ flux of a FRENETIC calculation performed on the fine structure, the speed $v$ of
 each group being the one tabulated in the reference library. The product
 $n\phi^{\dagger}=\phi\phi^{\dagger}/v$ is the total importance, which measures how
 much the neutrons of a group contribute to the chain reaction; its distribution
-over the groups of the optimized structures is examined further on. All
+over the groups of the optimized structures is examined further on. The
+weights sum to unity over the groups and the assemblies of any structure, so
+that $f_{\Phi}$ is a weighted root mean square of the relative deviations and
+does not grow with the number of groups merely because its terms are more
+numerous. All
 five are deviations from the reference, so that smaller values indicate a better
 structure.
 
