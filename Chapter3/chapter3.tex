@@ -297,6 +297,7 @@ The kinetic parameters computed are the effective delayed neutron fraction $\bet
 \Lambda_{\mathrm{eff}} = \frac{\left\langle\phi^{\dagger}|\frac{1}{v}\phi\right\rangle}{\langle\phi^{\dagger}|\hat{F}_t\phi\rangle}.
 \label{sph:eq:lambda_eff}
 \end{equation}
+Here $\langle f|g\rangle$ denotes the integral of the product of $f$ and $g$ over the volume of the system, summed over the energy groups, $\hat{F}_t$ is the total fission production operator, which returns the neutrons emitted by fission, prompt and delayed, $\hat{F}_d$ is its delayed part, and $v$ is the neutron speed.
 Their evaluation requires the adjoint flux $\phi^{\dagger}$, so the neutronic problem is solved twice: the adjoint solution is obtained by transposing the operators on the right-hand side of the neutron diffusion equation, leaving the left-hand side untouched. The adjoint problem uses the uncorrected MGXS. Previous studies, such as \citet{takasugi_2023_SPH_kinetic_parameters}, show that applying the SPH method to the adjoint problem is not always advantageous: restricting SPH to the fuel region in the forward calculation improves the preservation of the kinetic parameters, while extending it to the adjoint $k$-eigenvalue calculation introduces inconsistencies in their bilinear weighting and degrades the reliability of the results. For the adjoint problem, SPH is therefore best avoided, or applied with great caution.
 
 \section{Results}
