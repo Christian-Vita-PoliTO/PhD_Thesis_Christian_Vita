@@ -690,11 +690,13 @@ independently. The ensemble has $M=500$ realizations throughout this section.
 \subsection{The correlation of the coefficients of one column}\label{cr:sec:derivation}
 
 Coefficients tallied within one criticality calculation are not statistically
-independent,
-because the number of histories simulated per active cycle is fixed, a fact
-behind well documented biases and correlations of cycle-based Monte Carlo
-estimators \cite{BrissendenGarlick1986}. For two coefficients that share a
-source column the mechanism can be made explicit.
+independent. The source of each cycle descends from the fission sites of the
+previous one, which correlates the estimates of successive cycles and biases
+the variance estimated from them, while the renormalization of the population
+at every cycle biases the eigenvalue itself \cite{BrissendenGarlick1986}. The
+correlation of interest here is of a different kind: it links, within a cycle,
+two coefficients that share a source column, and its mechanism can be made
+explicit.
 
 At the start of a cycle, the number $N_j$ of source neutrons born in cell $j$ is
 fixed, inherited from the fission bank of the previous cycle. Each of them,
