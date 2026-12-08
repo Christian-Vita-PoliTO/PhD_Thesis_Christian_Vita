@@ -58,7 +58,7 @@ Two configurations are analysed: all-rods-in (ARI) and all-rods-out (ARO). The r
 %
 The number of universes used for multi-group data generation is kept small, for two reasons: to contain the statistical error of the MC tallies, and to keep the problem simple, easing the solution of the full-core deterministic model downstream of the pipeline. One set of multi-group constants is therefore generated for each fuel assembly type, plus one more for the innermost region of the core, where the first ring of CRs changes the spectrum. Figure~\tref{sph:fig:IC_EC_spectrum_radial_direction_33G} shows the spectrum change in this central fuel (CF) region; there $\bar{\phi}_i$ denotes the neutron flux spectrum divided by the volume of region $i$, and $\bar{\phi}_{tot}$ the total neutron spectrum divided by the total volume of the core. Throughout this chapter the symbol $\phi$ denotes the scalar flux, written $\Phi$ in Chapter~\ref{ch:part1-opener}; the angular flux is not used.
 
-In the axial direction two more regions are defined, at the top and at the bottom of each fuel assembly, to capture the spectral changes along the axis. They are visible in Fig.~\tref{sph:fig:IC_EC_spectrum_radial_axial_direction_33G}, which shows the spectrum at different axial positions of different fuel assemblies.
+Two more regions are defined at the top and at the bottom of each fuel assembly, to capture the spectral changes along the axial direction. They are visible in Fig.~\tref{sph:fig:IC_EC_spectrum_radial_axial_direction_33G}, which shows the spectrum of two fuel assemblies at five axial positions, from the top of the core down to the mid-plane; the lower half is not shown, since the model is symmetric about the mid-plane.
 All the following calculations use a five-group energy grid, whose boundaries are listed in Table~\tref{sph:tab:energy_grid}.
 The structure descends from the reference grid defined for the ALFRED design in \citet{ENEA_report_ALFRED_energy_group}: the well-known ECCO-33 grid was reduced to five groups through a spectrum analysis of the most relevant regions of the core. Fewer energy groups mean a faster deterministic solver and a lower uncertainty on the MGXS, in the thermal region above all. Figure~\tref{sph:fig:spectrum_analysis} shows the spectra of the different regions of the core and, in its last panel (Fig.~\tref{sph:fig:WEC_LFR_spectrum_33G}), the total spectrum of the system with the selected grid boundaries.
 
@@ -94,7 +94,7 @@ The structure descends from the reference grid defined for the ALFRED design in 
     \begin{subfigure}{\textwidth}
         \centering
         \includegraphics[width=0.88\textwidth]{Chapter3/Figs/spectrum_axial.pdf}
-        \caption[Spectrum change along the axis]{Spectrum change along the axis, in the central fuel (CF, solid) and in the external fuel (EF, dashed), for five axial cuts from the top of the core to the mid-plane. The maximum Serpent~2 relative uncertainty, 15\%, is found in the most thermal energy group of the CF5 region.}
+        \caption[Spectrum change along the axial direction]{Spectrum change along the axial direction, in the central fuel (CF, solid) and in the external fuel (EF, dashed), for five axial cuts from the top of the core to the mid-plane. The maximum Serpent~2 relative uncertainty, 15\%, is found in the most thermal energy group of the CF5 region.}
         \label{sph:fig:IC_EC_spectrum_radial_axial_direction_33G}
     \end{subfigure}
 
